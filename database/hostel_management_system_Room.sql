@@ -26,7 +26,7 @@ CREATE TABLE `Room` (
   `Room_id` int(10) NOT NULL AUTO_INCREMENT,
   `Hostel_id` int(10) NOT NULL,
   `Room_No` int(10) NOT NULL,
-  `Allocated` BOOLEAN DEFAULT FALSE,
+  `Allocated` tinyint(1) DEFAULT '0',
   PRIMARY KEY (`Room_id`),
   KEY `Hostel_id` (`Hostel_id`),
   CONSTRAINT `Room_ibfk_1` FOREIGN KEY (`Hostel_id`) REFERENCES `Hostel` (`Hostel_id`)
@@ -51,4 +51,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2018-10-14  3:40:52
+-- Dump completed on 2018-10-15 14:14:13
