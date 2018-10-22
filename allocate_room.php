@@ -232,13 +232,17 @@ if(isset($_POST['submit'])){
          //find the minimum room number
      $query2 = "SELECT * FROM Room where Room_No = (SELECT MIN(Room_No) FROM Room where Allocated = '0' and Hostel_id = '$hostel_id')";
      $result2 = mysqli_query($conn,$query2);
+     if(!$result2){
+     	   echo "<script type='text/javascript'>alert('Rooms not available')</script>";
+     	   exit();
+     }
      $row2 = mysqli_fetch_assoc($result2);
      $room_no = $row2['Room_No'];
 
      $student_id = $row1['Student_id'];
      $query3 = "UPDATE Application SET Application_status = '0',Room_No = '$room_no' WHERE Student_id = '$student_id'";
      $result3 = mysqli_query($conn,$query3);
-     echo "<script type='text/javascript'>alert('<?php echo $result3; ?>')</script>";
+     /*echo "<script type='text/javascript'>alert('<?php echo $result3; ?>')</script>";*/
      if($result3){
      	$room_id = $row2['Room_id'];
      	$query4 = "UPDATE Student SET Hostel_id = '$hostel_id',Room_id = '$room_id' WHERE Student_id = '$student_id'";
